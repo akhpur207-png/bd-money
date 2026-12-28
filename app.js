@@ -262,3 +262,24 @@ document.querySelectorAll("[data-panel]").forEach(btn => {
   });
 
 });
+// BD MONEY Extra Menu
+
+panels.deposit = [
+  "💰 Deposit",
+  "বৈধ Shop Payment-এর জন্য পেমেন্ট রিকোয়েস্ট করুন।"
+];
+
+panels.withdraw = [
+  "💸 Withdraw",
+  "অনুমোদিত Shop Refund Request করুন।"
+];
+
+panels.depositHistory = [
+  "📜 Deposit History",
+  "আপনার পেমেন্ট রিকোয়েস্টের ইতিহাস।"
+];
+
+panels.withdrawHistory = [
+  "📜 Withdrawal History",
+  "আপনার Refund Request-এর ইতিহাস।"
+];
