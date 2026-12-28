@@ -283,3 +283,7 @@ panels.withdrawHistory = [
   "📜 Withdrawal History",
   "আপনার Refund Request-এর ইতিহাস।"
 ];
+panels.deposit = ["💰 Deposit", "Shop Payment Request"];
+panels.withdraw = ["💸 Withdraw", "Shop Refund Request"];
+panels.depositHistory = ["📜 Deposit History", "Payment history"];
+panels.withdrawHistory = ["📜 Withdrawal History", "Refund history"];
