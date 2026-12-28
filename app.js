@@ -211,79 +211,60 @@ onAuthStateChanged(auth, async (user) => {
   }
 
 });
-
 const panels = {
-
   games: [
     "🎮 Free Games",
     "বিনামূল্যের গেম খেলুন। কোনো বাজি বা নগদ পুরস্কার নেই।"
   ],
-
   shop: [
     "🛍️ Shop",
     "বৈধ পণ্য ও সেবা কিনুন।"
   ],
-
   bonus: [
     "🎁 Daily Bonus",
     "বিনামূল্যের Virtual Coins সংগ্রহ করুন।"
   ],
-
   referral: [
     "👥 Referral",
     "বন্ধুদের আমন্ত্রণ জানান।"
   ],
-
   history: [
     "📜 Game History",
     "আপনার গেমের ইতিহাস এখানে দেখা যাবে।"
   ],
-
   profile: [
     "👤 Profile",
     "আপনার অ্যাকাউন্টের তথ্য।"
+  ],
+  deposit: [
+    "💰 Deposit",
+    "বৈধ Shop Payment Request।"
+  ],
+  withdraw: [
+    "💸 Withdraw",
+    "অনুমোদিত Shop Refund Request।"
+  ],
+  depositHistory: [
+    "📜 Deposit History",
+    "Payment Request-এর ইতিহাস।"
+  ],
+  withdrawHistory: [
+    "📜 Withdrawal History",
+    "Refund Request-এর ইতিহাস।"
+  ],
+  adminApproval: [
+    "👑 Admin Approval",
+    "Admin Request পরীক্ষা করবেন।"
   ]
-
 };
 
 document.querySelectorAll("[data-panel]").forEach(btn => {
-
   btn.addEventListener("click", () => {
-
     const panel = panels[btn.dataset.panel];
 
     if (!panel) return;
 
-    const [title, body] = panel;
-
     $("content-panel").innerHTML =
-      `<h2>${title}</h2><p class="muted">${body}</p>`;
-
+      `<h2>${panel[0]}</h2><p class="muted">${panel[1]}</p>`;
   });
-
 });
-// BD MONEY Extra Menu
-
-panels.deposit = [
-  "💰 Deposit",
-  "বৈধ Shop Payment-এর জন্য পেমেন্ট রিকোয়েস্ট করুন।"
-];
-
-panels.withdraw = [
-  "💸 Withdraw",
-  "অনুমোদিত Shop Refund Request করুন।"
-];
-
-panels.depositHistory = [
-  "📜 Deposit History",
-  "আপনার পেমেন্ট রিকোয়েস্টের ইতিহাস।"
-];
-
-panels.withdrawHistory = [
-  "📜 Withdrawal History",
-  "আপনার Refund Request-এর ইতিহাস।"
-];
-panels.deposit = ["💰 Deposit", "Shop Payment Request"];
-panels.withdraw = ["💸 Withdraw", "Shop Refund Request"];
-panels.depositHistory = ["📜 Deposit History", "Payment history"];
-panels.withdrawHistory = ["📜 Withdrawal History", "Refund history"];
