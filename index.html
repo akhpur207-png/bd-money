@@ -8,32 +8,72 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
 <header class="topbar">
   <div class="brand">👑 BD MONEY</div>
-  <div class="top-actions"><span id="user-label">Guest</span><button class="ghost" id="logout-btn" hidden>Logout</button></div>
+  <div class="top-actions">
+    <span id="user-label">Guest</span>
+    <button class="ghost" id="logout-btn" hidden>Logout</button>
+  </div>
 </header>
 
 <main class="wrap">
+
   <section id="auth-view" class="panel auth">
-    <p class="eyebrow">WELCOME</p><h1>BD MONEY</h1><p class="muted">Play • Shop • Enjoy</p>
-    <div class="tabs"><button class="tab active" data-mode="login">Login</button><button class="tab" data-mode="register">Register</button></div>
+    <p class="eyebrow">WELCOME</p>
+    <h1>BD MONEY</h1>
+    <p class="muted">Play • Shop • Enjoy</p>
+
+    <div class="tabs">
+      <button class="tab active" data-mode="login">Login</button>
+      <button class="tab" data-mode="register">Register</button>
+    </div>
+
     <form id="auth-form">
-      <label>Name <input id="name" autocomplete="name" placeholder="আপনার নাম" /></label>
-      <label>Gmail / Email <input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
-      <label>Password <input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="কমপক্ষে ৬ অক্ষর"></label>
+      <label>Name
+        <input id="name" autocomplete="name" placeholder="আপনার নাম">
+      </label>
+
+      <label>Gmail / Email
+        <input id="email" type="email" required placeholder="name@example.com">
+      </label>
+
+      <label>Password
+        <input id="password" type="password" minlength="6" required placeholder="কমপক্ষে ৬ অক্ষর">
+      </label>
+
       <button class="primary" type="submit" id="auth-submit">Login</button>
       <button class="link" type="button" id="reset-password">Forgot password?</button>
     </form>
-    <p class="small muted">Phone OTP sign-in can be enabled in Firebase Authentication and added with reCAPTCHA after configuring your authorized domain.</p>
+
     <p id="auth-message" class="message" aria-live="polite"></p>
   </section>
 
   <section id="app-view" hidden>
-    <div class="welcome"><div><p class="eyebrow">YOUR DASHBOARD</p><h1>Hello, <span id="display-name">Player</span></h1><p class="muted">Welcome to BD MONEY</p></div><div class="crown">👑</div></div>
-    <div class="wallet-grid">
-      <article class="wallet"><span>🪙 Virtual Coin</span><strong id="coin-balance">0</strong><small>শুধু Free Games-এর জন্য · নগদে তোলা যাবে না</small></article>
-      <article class="wallet real"><span>৳ Shop Account</span><strong>৳ 0.00</strong><small>শুধু বৈধ Shop order ও refund তথ্য</small></article>
+
+    <div class="welcome">
+      <div>
+        <p class="eyebrow">YOUR DASHBOARD</p>
+        <h1>Hello, <span id="display-name">Player</span></h1>
+        <p class="muted">Welcome to BD MONEY</p>
+      </div>
+      <div class="crown">👑</div>
     </div>
+
+    <div class="wallet-grid">
+      <article class="wallet">
+        <span>🪙 Virtual Coin</span>
+        <strong id="coin-balance">0</strong>
+        <small>শুধু Free Games-এর জন্য</small>
+      </article>
+
+      <article class="wallet real">
+        <span>৳ Shop Account</span>
+        <strong>৳ 0.00</strong>
+        <small>Shop Payment ও Refund তথ্য</small>
+      </article>
+    </div>
+
     <div class="shortcut-grid">
       <button class="tile" data-panel="games">🎮<b>Free Games</b></button>
       <button class="tile" data-panel="shop">🛍️<b>Shop</b></button>
@@ -41,17 +81,38 @@
       <button class="tile" data-panel="referral">👥<b>Referral</b></button>
       <button class="tile" data-panel="history">📜<b>Game History</b></button>
       <button class="tile" data-panel="profile">👤<b>Profile</b></button>
+
+      <button class="tile" data-panel="deposit">💰<b>Deposit</b></button>
+      <button class="tile" data-panel="withdraw">💸<b>Withdraw</b></button>
+      <button class="tile" data-panel="depositHistory">📜<b>Deposit History</b></button>
+      <button class="tile" data-panel="withdrawHistory">📜<b>Withdrawal History</b></button>
     </div>
+
     <section class="panel content-panel" id="content-panel">
-      <h2>আজ কী করতে চান?</h2><p class="muted">একটি বিভাগ বেছে নিন।</p>
+      <h2>আজ কী করতে চান?</h2>
+      <p class="muted">একটি বিভাগ বেছে নিন।</p>
     </section>
+
     <section class="panel admin-panel" id="admin-panel" hidden>
-      <h2>👑 Owner Admin</h2><p class="muted">আপনার অ্যাকাউন্টে Owner role থাকলেই এই অংশ দেখা যাবে।</p>
-      <div class="admin-grid"><div>Users overview</div><div>Shop orders</div><div>Audit logs</div><div>App settings</div></div>
+      <h2>👑 Owner Admin</h2>
+      <p class="muted">শুধু Owner Admin-এর জন্য।</p>
+
+      <div class="admin-grid">
+        <div>Users overview</div>
+        <div>Shop orders</div>
+        <div>Audit logs</div>
+        <div>App settings</div>
+        <button class="tile" data-panel="adminApproval">
+          👑<b>Admin Approval</b>
+        </button>
+      </div>
     </section>
+
   </section>
 </main>
+
 <footer>BD MONEY · Secure entertainment & shop platform</footer>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>
